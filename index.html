@@ -22,18 +22,40 @@
     <link rel="icon" href="data:," />
     <title>李老师电子报</title>
     
-  <link rel="stylesheet" crossorigin href="./assets/index-7ngt9300.css"><script type="module" crossorigin src="./assets/index-22ajsbka.js"></script></head>
+  <link rel="stylesheet" crossorigin href="./assets/index-ezhepc6e.css"><script type="module" crossorigin src="./assets/index-9f9ed2dt.js"></script></head>
   <body>
     <div data-generated-space-root="">
       <!-- 脚本加载前的静态占位：根节点原本是空的，脚本慢/失败时整页白屏
            （2026-12-29 用户报「显示内容空白」）。React 挂载后会替换掉它。 -->
       <div style="min-height:100dvh;background:#c9c9c9;padding:8px;box-sizing:border-box">
         <div style="max-width:64rem;margin:0 auto;background:#fdfdfb;color:#141414;padding:24px 12px;text-align:center;box-shadow:0 4px 28px rgba(0,0,0,.35)">
-          <p style="margin:0;font-family:'Songti SC','STSong','SimSun','Noto Serif SC',serif;font-size:40px;font-weight:900;letter-spacing:.06em;color:#c8102e">李老师电子报</p>
-          <p style="margin:16px 0 0;font-family:'Songti SC','STSong','SimSun','Noto Serif SC',serif;font-size:16px;color:#55524c">正在取报…</p>
-          <p style="margin:8px 0 0;font-size:13px;color:#55524c">若长时间停在这里，请关掉重开本页。</p>
+          <p id="boot-title" style="margin:0;font-family:'Songti SC','STSong','SimSun','Noto Serif SC',serif;font-size:40px;font-weight:900;letter-spacing:.06em;color:#c8102e">李老师电子报</p>
+          <p id="boot-status" style="margin:16px 0 0;font-family:'Songti SC','STSong','SimSun','Noto Serif SC',serif;font-size:16px;color:#55524c">正在取报…</p>
+          <p id="boot-hint" style="margin:8px 0 0;font-size:13px;color:#55524c">若长时间停在这里，请关掉重开本页。</p>
         </div>
       </div>
     </div>
+    <script>
+      // 简繁自动切换（与 App 内判读一致）：系统语言为繁体（台/港/澳）
+      // 时，脚本加载前的占位与标题先显示繁体，不让繁体读者先看到简体。
+      (function () {
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+        var hant = false;
+        for (var i = 0; i < langs.length; i++) {
+          var lang = String(langs[i]);
+          if (/^zh[-_](tw|hk|mo|hant)\b/i.test(lang)) { hant = true; break; }
+          if (/^zh\b/i.test(lang)) break;
+        }
+        if (!hant) return;
+        document.documentElement.lang = "zh-Hant";
+        document.title = "李老師電子報";
+        var title = document.getElementById("boot-title");
+        if (title) title.textContent = "李老師電子報";
+        var status = document.getElementById("boot-status");
+        if (status) status.textContent = "正在取報…";
+        var hint = document.getElementById("boot-hint");
+        if (hint) hint.textContent = "若長時間停在這裡，請關掉重開本頁。";
+      })();
+    </script>
   </body>
 </html>
